@@ -68,7 +68,9 @@ public class CartDetailsService {
     public Collection<CartDetail> purchaseCartDetails(Collection<Integer> cartDetailsIds){
         Collection<CartDetail> cartDetails = new ArrayList<CartDetail>();
         for(Integer cartDetailId : cartDetailsIds){
-            cartDetails.add(getById(cartDetailId));
+            // CartDetail cartDetail = new CartDetail();
+            // cartDetail.getId().getById()
+            // cartDetails.add(getById(cartDetailId));
         }
         return cartDetails;
     }

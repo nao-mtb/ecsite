@@ -26,4 +26,7 @@ public class SecuritySession {
         }
         return 0;
     }
+    public boolean authenticated(){
+        return SecurityContextHolder.getContext().getAuthentication() != null;
+    }
 }

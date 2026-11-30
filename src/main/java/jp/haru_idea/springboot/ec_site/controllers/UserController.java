@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import jp.haru_idea.springboot.ec_site.models.Cart;
 import jp.haru_idea.springboot.ec_site.models.EndUserSearchForm;
 import jp.haru_idea.springboot.ec_site.models.InternalUserSearchForm;
 import jp.haru_idea.springboot.ec_site.models.Role;
@@ -42,6 +43,7 @@ import jp.haru_idea.springboot.ec_site.models.UserResetPasswordForm;
 import jp.haru_idea.springboot.ec_site.models.UserChangePasswordForm;
 import jp.haru_idea.springboot.ec_site.securities.SecuritySession;
 import jp.haru_idea.springboot.ec_site.models.UserCommonForm;
+import jp.haru_idea.springboot.ec_site.services.CartService;
 import jp.haru_idea.springboot.ec_site.services.MailService;
 import jp.haru_idea.springboot.ec_site.services.RoleUserService;
 import jp.haru_idea.springboot.ec_site.services.TokenService;
@@ -77,6 +79,9 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
+    @Autowired 
+    private CartService cartService;
+
     @GetMapping("/user/profile/main/info")
     public String profile(Model model){
         int userId = securitySession.getUserId();
@@ -107,6 +112,7 @@ public class UserController {
         }
         User user = createFormToUser(userCreateForm, new User());
         userService.save(user);
+        cartService.createCart(user);
 
         // send mail with token
         String tokenStr = UUID.randomUUID().toString();

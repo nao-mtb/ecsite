@@ -53,11 +53,6 @@ public class CartController{
     public String viewUser(Model model){
         int userId = securitySession.getUserId();
         Cart cart = cartService.getByUserId(userId);
-        if(cart == null){
-            model.addAttribute("cartDetailViews", null);
-            model.addAttribute("totalCartPrice", 0);
-            return "carts/view";
-        }
         Collection<CartDetail> cartDetails = cartDetailsService.getAllCartDetails(cart.getId());
         double discountRate = 0;
         if(discountService.currentSale() != null){
@@ -75,13 +70,7 @@ public class CartController{
             @RequestParam("id") int productId,
             RedirectAttributes attrs){
         int userId = securitySession.getUserId();
-        User user = userService.getById(userId);
         Cart cart = cartService.getByUserId(userId);
-        if (cart == null){
-            cart = new Cart();
-            cart.setUser(user);
-        }
-        cartService.save(cart);
 
         Product product = productService.getById(productId);
         CartDetail cartDetail = cartDetailsService.getByProductCartId(productId, cart.getId());

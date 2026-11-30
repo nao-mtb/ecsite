@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
     public String handleError(Exception e, Model model){
         model.addAttribute("errMsg", e.getMessage());
         int userId = securitySession.getUserId();
-        if(userId == 0){
+        if(securitySession.authenticated()){
             return "errors/info";
         }
         if(roleUserService.hasSpecificRole(userId, endUser)){

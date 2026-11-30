@@ -35,11 +35,11 @@ public class CartModelAttributeAdvice {
 
     @ModelAttribute("totalCartQuantity")
     public int totalCartQuantity(){
-        int userId = securitySession.getUserId();
-        Cart cart = cartService.getByUserId(userId);
-        if(cart == null){
+        if(securitySession.authenticated()){
             return 0;
         }
+        int userId = securitySession.getUserId();
+        Cart cart = cartService.getByUserId(userId);
         Collection<CartDetail> cartDetails = cartDetailsService.getAllCartDetails(cart.getId());
         Collection<CartDetailView> cartDetailViews = cartDetailsService.createCartDetailViews(cartDetails);
         return cartTotalCalculator.totalQuantity(cartDetailViews);
@@ -47,11 +47,11 @@ public class CartModelAttributeAdvice {
     
     @ModelAttribute("totalCartPrice")
     public int totalCartPrice(){
-        int userId = securitySession.getUserId();
-        Cart cart = cartService.getByUserId(userId);
-        if(cart == null){
+        if(securitySession.authenticated()){
             return 0;
         }
+        int userId = securitySession.getUserId();
+        Cart cart = cartService.getByUserId(userId);
         Collection<CartDetail> cartDetails = cartDetailsService.getAllCartDetails(cart.getId());
         double discountRate = 0;
         if(discountService.currentSale() != null){

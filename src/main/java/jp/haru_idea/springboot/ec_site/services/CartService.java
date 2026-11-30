@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import jp.haru_idea.springboot.ec_site.models.Cart;
+import jp.haru_idea.springboot.ec_site.models.User;
 import jp.haru_idea.springboot.ec_site.repositories.CartRepository;
 
 @Service
@@ -49,6 +50,10 @@ public class CartService {
         cartRepository.deleteByUserId(userId);
     }
 
+    // public int getCartId(int userId){
+
+    // }
+
     public int addParentRecordAndGetPrimaryKey(String parentName) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         JdbcTemplate.update(connection -> {
@@ -63,7 +68,11 @@ public class CartService {
         return keyHolder.getKey().intValue();
     }
 
-
+    public void createCart(User user){
+        Cart cart = new Cart();
+        cart.setUser(user);
+        save(cart);
+    }
 
     // public void moveData(int userId){
     //     Cart cart = getByUserId(userId);

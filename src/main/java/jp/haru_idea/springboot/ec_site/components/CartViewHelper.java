@@ -17,6 +17,7 @@ public class CartViewHelper {
         CartView cartView = new CartView();
         cartView.setCartDetailViews(cartDetailViews);
         cartView.setTotalPrice(cartTotalCalculator.totalPrice(cartDetailViews));
+        cartView.setTotalQuantity(cartTotalCalculator.totalQuantity(cartDetailViews));
         return cartView;
     }
 }

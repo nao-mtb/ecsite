@@ -8,6 +8,8 @@ public class CartView {
 
     public int totalPrice;
 
+    public int totalQuantity;
+
     public Collection<CartDetailView> getCartDetailViews() {
         return cartDetailViews;
     }
@@ -22,6 +24,14 @@ public class CartView {
 
     public void setTotalPrice(int totalPrice) {
         this.totalPrice = totalPrice;
+    }
+
+    public int getTotalQuantity() {
+        return totalQuantity;
+    }
+
+    public void setTotalQuantity(int totalQuantity) {
+        this.totalQuantity = totalQuantity;
     }
 
 }

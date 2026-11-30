@@ -3,7 +3,7 @@
 <head th:replace="layouts/head::head('カート登録情報 | ABCD通販サイト')"></head>
 <body>
     <header th:replace="layouts/header::header"></header>
-    <h3>カート登録情報</h3>
+    <h3>カート情報</h3>
     <div th:if="${success}" class="alert alert-success">[[${success}]]</div>
     <!--<form th:method="GET" th:action="@{/payment/card}">-->
     <!--<form th:method="GET">!-->
@@ -15,33 +15,26 @@
             </tr>
         </thead>
         <tbody>
-            <th:block th:unless="${cartView} eq null">
-                <tr th:each="cartDetailView : ${cartView.cartDetailViews}">
-                    <td hidden>[[${cartDetailView.id}]]</td>
-                    <td>
-                        <input type="checkbox" th:name="cartDetailId" th:value="${cartDetailView.id}" checked>
-                    </td>
-                    <td>[[${cartDetailView.productName}]]</td>
-                    <td>[[${cartDetailView.productPrice}]]</td>
-                    <td>[[${cartDetailView.sellingPrice}]]</td>
-                    <td>[[${cartDetailView.quantity}]]</td>
-                    <td>[[${cartDetailView.subtotal}]]</td>
-                </tr>
-            </th:block>
+            <tr th:each="cartDetailView : ${cartView.cartDetailViews}">
+                <td hidden>[[${cartDetailView.id}]]</td>
+                <td>
+                    <input type="checkbox" th:name="cartDetailId" th:value="${cartDetailView.id}" checked>
+                </td>
+                <td>[[${cartDetailView.productName}]]</td>
+                <td>[[${cartDetailView.productPrice}]]</td>
+                <td>[[${cartDetailView.sellingPrice}]]</td>
+                <td>[[${cartDetailView.quantity}]]</td>
+                <td>[[${cartDetailView.subtotal}]]</td>
+            </tr>
         </tbody>
         <tfoot>
             <tr>
                 <th class="total">ご注文合計金額</th>
-                <tr th:unless="${cartView} eq null">
-                    <td><span th:text="${cartView.totalPrice}"></span></td>
-                </tr>
-                <tr th:if="${cartView} eq null">
-                    <td><span th:text="買い物かごに商品が入っていません"></span></td>
-                </tr>
+                <td><span th:text="${cartView.totalPrice}"></span></td>
             </tr>
         </tfoot>
         </table>
-        <div th:unless="${cartView} eq null">
+        <div th:unless="${cartView.totalQuantity} eq 0">
             <input type="submit" value="購入">
         </div>
     </form>
